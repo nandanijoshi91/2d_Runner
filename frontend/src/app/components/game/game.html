@@ -18,29 +18,32 @@
             </div>
         </div>
         
-        <!-- Active Power-ups Bar -->
-        <div class="powerups-hud d-flex gap-2">
-            <div *ngIf="isShieldActive" class="badge-cyber badge-shield pulse-glow">SHIELD</div>
-            <div *ngIf="isDoubleScoreActive" class="badge-cyber badge-multiplier">x2</div>
-            <div *ngIf="isSlowMotionActive" class="badge-cyber badge-slow">SLOW</div>
-        </div>
     </div>
 
     <!-- Dynamic Scaling Canvas -->
-    <div class="canvas-container w-100 h-100 d-flex align-items-center justify-content-center overflow-hidden">
+    <div class="canvas-container">
         <canvas #gameCanvas id="gameCanvas" (touchstart)="handleTouch($event)"></canvas>
     </div>
-
+    
+    <!-- Powerups Badge Row (Separate from Scores for better space usage on mobile) -->
+    <div *ngIf="isShieldActive || isDoubleScoreActive || isSlowMotionActive" class="powerups-badges d-flex gap-2 position-absolute" style="top: 5rem; left: 1.5rem; z-index: 101;">
+        <div *ngIf="isShieldActive" class="badge-cyber badge-shield pulse-glow">SHIELD</div>
+        <div *ngIf="isDoubleScoreActive" class="badge-cyber badge-multiplier">x2</div>
+        <div *ngIf="isSlowMotionActive" class="badge-cyber badge-slow">SLOW</div>
+    </div>
+    
     <!-- Mobile Controls -->
-    <div class="controls-overlay d-flex d-md-none justify-content-center gap-2 p-3 w-100">
-        <button class="btn btn-cyber btn-cyber-cyan p-2" (click)="moveLeft()">◀</button>
-        <button class="btn btn-cyber btn-cyber-pink py-2 px-3" (click)="slide()">SLIDE</button>
-        <button class="btn btn-cyber btn-cyber-cyan p-2" (click)="moveRight()">▶</button>
-        <button class="btn btn-cyber btn-cyber-pink py-2 px-3" (click)="jump()">JUMP</button>
+    <div class="controls-overlay d-flex d-md-none">
+        <div class="d-flex justify-content-center gap-2 w-100">
+            <button class="btn btn-cyber btn-cyber-cyan p-2" (click)="moveLeft()">◀</button>
+            <button class="btn btn-cyber btn-cyber-pink py-2 px-3" (click)="slide()">SLIDE</button>
+            <button class="btn btn-cyber btn-cyber-cyan p-2" (click)="moveRight()">▶</button>
+            <button class="btn btn-cyber btn-cyber-pink py-2 px-3" (click)="jump()">JUMP</button>
+        </div>
     </div>
 
     <!-- Pause Overlay -->
-    <div *ngIf="isPaused" class="pause-overlay screen-container">
+    <div *ngIf="isPaused" class="pause-overlay">
         <div class="glass-panel p-4 p-md-5 text-center">
             <h1 class="font-cyber glitch fs-lg text-neon-cyan mb-5" data-text="SYSTEM_PAUSED">SYSTEM_PAUSED</h1>
             <div class="d-grid gap-3">
