@@ -1,0 +1,31 @@
+<div class="screen-container">
+    <div class="bg-scanlines"></div>
+    <div class="starfield-bg"></div>
+    
+    <div class="header-container mb-5 text-center px-3">
+        <h1 class="font-cyber glitch fs-lg text-neon-pink" data-text="GAME_OVER">GAME_OVER</h1>
+        <p class="font-cyber fs-xs text-neon-purple mt-2">CONNECTION TERMINATED / HOSTILE INTERCEPT</p>
+    </div>
+
+    <div class="glass-panel p-4 p-md-5 mb-5 text-center">
+        <div class="d-flex justify-content-between gap-3 flex-wrap">
+            <div class="flex-grow-1 border-end border-secondary border-opacity-25 pb-3">
+                <p class="font-cyber fs-xs mb-2 text-white-50 opacity-75">FINAL_SCORE</p>
+                <h2 class="font-cyber text-neon-cyan fs-md">{{ lastScore | number:'1.0-0' }}</h2>
+            </div>
+            <div class="flex-grow-1 pb-3">
+                <p class="font-cyber fs-xs mb-2 text-white-50 opacity-75">BEST_RECORD</p>
+                <h2 class="font-cyber text-neon-pink fs-md">{{ highScore | number:'1.0-0' }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="actions-container d-grid gap-3 w-100 px-3" style="max-width: 400px;">
+        <button class="btn btn-cyber btn-cyber-cyan" (click)="restart()">RETRY_RUN</button>
+        <button class="btn btn-cyber btn-cyber-pink" (click)="mainMenu()">EXIT_SYSTEM</button>
+    </div>
+
+    <div class="footer-info mt-5 text-center text-white-50 opacity-50">
+        <small class="font-cyber fs-xs">ANALYZING FAILURE_LOGS...</small>
+    </div>
+</div>

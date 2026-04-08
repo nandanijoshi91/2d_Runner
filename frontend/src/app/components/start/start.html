@@ -1,0 +1,37 @@
+<div class="screen-container">
+    <div class="bg-scanlines"></div>
+    <div class="starfield-bg"></div>
+
+    <div class="logo-container text-center mb-5 animate__animated animate__zoomIn">
+        <h1 class="font-cyber fs-title glitch text-neon-cyan m-0" data-text="CYBER">CYBER</h1>
+        <h1 class="font-cyber fs-title glitch text-neon-pink m-0" data-text="RUNNER">RUNNER</h1>
+        <p class="mt-2 font-cyber text-neon-purple fs-subtitle opacity-75">NEON CHASE PROTOCOL</p>
+    </div>
+
+    <div class="glass-panel p-4 p-md-5 animate__animated animate__fadeInUp">
+        <div class="difficulty-section mb-4 text-center">
+            <span class="font-cyber small text-white-50 d-block mb-3">SELECT_SECURITY_LEVEL</span>
+            <div class="diff-container">
+                <button *ngFor="let cfg of configs" 
+                        class="diff-btn font-cyber"
+                        [class.active]="selectedConfigId === cfg.id"
+                        (click)="selectedConfigId = cfg.id">
+                    {{ cfg.name | uppercase }}
+                </button>
+            </div>
+        </div>
+
+        <div class="d-grid gap-3 mt-4">
+            <button class="btn btn-cyber btn-cyber-cyan" (click)="startGame()">START_SYSTEM_LINK</button>
+            <button class="btn btn-cyber btn-cyber-pink" (click)="viewLeaderboard()">ACCESS_GLOBAL_ARCHIVE</button>
+        </div>
+        
+        <div class="controls-hint mt-4 text-center text-white-50 opacity-50">
+            <small class="font-cyber" style="font-size: 0.6rem;">SPACE_JUMP / DOWN_SLIDE / A_D_MOVE</small>
+        </div>
+    </div>
+
+    <div class="footer-info mt-5 text-center text-white-50 opacity-25">
+        <small class="font-cyber fs-xs">CYBERRUNNER SYSTEM v3.0.1</small>
+    </div>
+</div>

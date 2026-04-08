@@ -1,0 +1,52 @@
+<div class="screen-container">
+    <div class="bg-scanlines"></div>
+    
+    <!-- Top HUD Bar -->
+    <div class="hud glass p-2 p-md-3">
+        <div class="d-flex flex-grow-1 justify-content-between align-items-center gap-3">
+            <div class="hud-item">
+                <span class="font-cyber fs-xs text-white-50 d-block">SCORE</span>
+                <span class="font-cyber fs-md text-neon-cyan">{{ score | number:'1.0-0' }}</span>
+            </div>
+            <div class="hud-item text-center">
+                <span class="font-cyber fs-xs text-white-50 d-block">DIST</span>
+                <span class="font-cyber fs-md text-neon-pink">{{ distance }}m</span>
+            </div>
+            <div class="hud-item text-end">
+                <span class="font-cyber fs-xs text-white-50 d-block">HIGH</span>
+                <span class="font-cyber fs-md text-neon-purple">{{ highScore }}</span>
+            </div>
+        </div>
+        
+        <!-- Active Power-ups Bar -->
+        <div class="powerups-hud d-flex gap-2">
+            <div *ngIf="isShieldActive" class="badge-cyber badge-shield pulse-glow">SHIELD</div>
+            <div *ngIf="isDoubleScoreActive" class="badge-cyber badge-multiplier">x2</div>
+            <div *ngIf="isSlowMotionActive" class="badge-cyber badge-slow">SLOW</div>
+        </div>
+    </div>
+
+    <!-- Dynamic Scaling Canvas -->
+    <div class="canvas-container w-100 h-100 d-flex align-items-center justify-content-center overflow-hidden">
+        <canvas #gameCanvas id="gameCanvas" (touchstart)="handleTouch($event)"></canvas>
+    </div>
+
+    <!-- Mobile Controls -->
+    <div class="controls-overlay d-flex d-md-none justify-content-center gap-2 p-3 w-100">
+        <button class="btn btn-cyber btn-cyber-cyan p-2" (click)="moveLeft()">◀</button>
+        <button class="btn btn-cyber btn-cyber-pink py-2 px-3" (click)="slide()">SLIDE</button>
+        <button class="btn btn-cyber btn-cyber-cyan p-2" (click)="moveRight()">▶</button>
+        <button class="btn btn-cyber btn-cyber-pink py-2 px-3" (click)="jump()">JUMP</button>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div *ngIf="isPaused" class="pause-overlay screen-container">
+        <div class="glass-panel p-4 p-md-5 text-center">
+            <h1 class="font-cyber glitch fs-lg text-neon-cyan mb-5" data-text="SYSTEM_PAUSED">SYSTEM_PAUSED</h1>
+            <div class="d-grid gap-3">
+                <button class="btn btn-cyber btn-cyber-cyan" (click)="resume()">RESUME_SIGNAL</button>
+                <button class="btn btn-cyber btn-cyber-pink" (click)="quit()">TERMINATE_LINK</button>
+            </div>
+        </div>
+    </div>
+</div>
